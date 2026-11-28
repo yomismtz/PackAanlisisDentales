@@ -138,12 +138,12 @@ export async function loadAvisLogoDataUrl(): Promise<string> {
       canvas.width = 96;
       canvas.height = 96;
       const context = canvas.getContext("2d");
-      if (!context) { reject(new Error("No fue posible preparar el logotipo de AVIS.")); return; }
+      if (!context) { reject(new Error("No fue posible preparar el logotipo de Yom Dental.")); return; }
       context.drawImage(image, 0, 0, 96, 96);
       resolve(canvas.toDataURL("image/jpeg", 0.94));
     };
-    image.onerror = () => reject(new Error("No fue posible cargar el logotipo de AVIS."));
-    image.src = "/avis-icon.svg";
+    image.onerror = () => reject(new Error("No fue posible cargar el logotipo de Yom Dental."));
+    image.src = "/yomdental-logo.svg";
   });
 }
 
