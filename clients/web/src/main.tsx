@@ -351,7 +351,7 @@ function App() {
       const url = URL.createObjectURL(blob);
       const anchor = document.createElement("a");
       anchor.href = url;
-      anchor.download = `AVIS_${mode}_reporte.${extension}`;
+      anchor.download = `YomDental_${mode}_reporte.${extension}`;
       anchor.click();
       window.setTimeout(() => URL.revokeObjectURL(url), 2000);
       setImageError("");
@@ -362,7 +362,7 @@ function App() {
 
   function downloadResults() {
     const payload = {
-      application: "AVIS · Análisis Odontológico Integral",
+      application: "Yom Dental · Análisis Dentales",
       palette: activePalette.name,
       paletteColors: activePalette.colors,
       analysis: mode,
@@ -387,7 +387,7 @@ function App() {
     const url = URL.createObjectURL(blob);
     const anchor = document.createElement("a");
     anchor.href = url;
-    anchor.download = `AVIS_${mode}_resultados.json`;
+    anchor.download = `YomDental_${mode}_resultados.json`;
     anchor.click();
     URL.revokeObjectURL(url);
   }
@@ -402,8 +402,8 @@ function App() {
     <main className="shell">
       <header className="topbar">
         <button className="brand-button" onClick={returnHome} aria-label="Volver al inicio">
-          <img className="brand-mark" src="/avis-icon.svg" alt="" />
-          <span className="brand-copy"><strong>AVIS</strong><small>ANÁLISIS ODONTOLÓGICO INTEGRAL</small></span>
+          <img className="brand-mark" src="/yomdental-logo.svg" alt="" />
+          <span className="brand-copy"><strong>YOM DENTAL</strong><small>ANÁLISIS DENTALES</small></span>
         </button>
         <div className="yomdental-mark" role="img" aria-label="YomDental · consultorio de la Dra. Yomira Salgado Martínez" />
         <div className="topbar-actions">
@@ -434,7 +434,7 @@ function App() {
       {screen === "home" ? (
         <>
           <section className="hero">
-            <img className="hero-logo" src="/avis-logo.svg" alt="AVIS · Análisis Odontológico Integral" />
+            <img className="hero-logo" src="/yomdental-logo.svg" alt="Yom Dental · Análisis Dentales" />
             <h1 className="hero-slogan">Observa <span>·</span> Analiza <span>·</span> Integra</h1>
             <p className="hero-description">Herramientas de análisis odontológico en un solo entorno. Los estudios se procesan localmente en este navegador.</p>
           </section>
