@@ -52,33 +52,28 @@ function fillPage(
   const muted = palette.muted;
   context.fillStyle = palette.background;
   context.fillRect(0, 0, WIDTH, height);
-  if (watermark) context.drawImage(watermark, WIDTH / 2 - 150, height / 2 - 150, 300, 300);
-  if (clinicWatermark) { context.save(); context.globalAlpha = 0.07; context.drawImage(clinicWatermark, WIDTH / 2 - 170, height / 2 - 170, 340, 340); context.restore(); }
+  if (watermark) { context.save(); context.globalAlpha = 0.055; context.drawImage(watermark, WIDTH / 2 - 125, height / 2 - 125, 250, 250); context.restore(); }
   context.strokeStyle = plum;
   context.lineWidth = 2;
   context.strokeRect(54, 54, WIDTH - 108, height - 108);
-  if (logo) context.drawImage(logo, MARGIN, 68, 54, 54);
-  if (clinicLogo) { context.save(); context.globalAlpha=.78; context.drawImage(clinicLogo,WIDTH-MARGIN-94,62,82,82); context.restore(); }
-  context.fillStyle = primary;
-  context.font = "bold 44px Arial, sans-serif";
+  if (logo) context.drawImage(logo, MARGIN, 66, 62, 62);
   context.textBaseline = "top";
-  context.fillText("YOM DENTAL", MARGIN + 65, 76);
-  context.font = "bold 17px Arial, sans-serif";
-  context.fillStyle = plum;
-  context.fillText("ANÁLISIS DENTALES", MARGIN + 230, 91);
-  context.fillStyle = muted;
-  context.font = "14px Arial, sans-serif";
-  context.textAlign = "right";
-  context.fillText(date, WIDTH - MARGIN - 54, 91);
-  if (bird) context.drawImage(bird, WIDTH - MARGIN - 42, 68, 42, 42);
-  context.textAlign = "right";
+  context.textAlign = "left";
   context.fillStyle = primary;
-  context.font = "bold 12px Arial, sans-serif";
-  context.fillText((input.paletteName || "Colibrí").toUpperCase(), WIDTH - MARGIN - 52, 119);
+  context.font = "bold 38px Arial, sans-serif";
+  context.fillText("YOM DENTAL", MARGIN + 76, 69);
+  context.font = "bold 16px Arial, sans-serif";
+  context.fillStyle = plum;
+  context.fillText("ANÁLISIS DENTALES", MARGIN + 78, 112);
+  context.fillStyle = muted;
+  context.font = "13px Arial, sans-serif";
+  context.textAlign = "right";
+  context.fillText(date, WIDTH - MARGIN - (bird ? 62 : 0), 102);
+  if (bird) context.drawImage(bird, WIDTH - MARGIN - 48, 68, 42, 42);
   context.textAlign = "left";
   context.fillStyle = primary;
   context.font = "bold 25px Arial, sans-serif";
-  context.fillText(pageTitle.toUpperCase(), MARGIN, 142);
+  context.fillText(pageTitle.toUpperCase(), MARGIN, 158);
   context.strokeStyle = accent;
   context.lineWidth = 1.5;
   context.beginPath();
@@ -162,13 +157,13 @@ function drawPageOne(input: PhotoReportInput, photo: HTMLImageElement, date: str
   const photoX = photoBox.x + (photoBox.width - photoWidth) / 2;
   const photoY = photoBox.y + (photoBox.height - photoHeight) / 2;
   context.drawImage(photo, photoX, photoY, photoWidth, photoHeight);
-  if(clinicLogo){context.save();context.globalAlpha=.13;context.drawImage(clinicLogo,photoX+photoWidth*.25,photoY+photoHeight*.32,photoWidth*.5,photoWidth*.5);context.restore();}
+
 
   const boxY = 1060;
   const boxHeight = conclusionHeight;
   context.fillStyle = mint;
   context.fillRect(MARGIN, boxY, CONTENT_WIDTH, boxHeight);
-  if(clinicWatermark){context.save();context.globalAlpha=.12;context.drawImage(clinicWatermark,WIDTH/2-150,boxY+boxHeight/2-150,300,300);context.restore();}
+  if(clinicWatermark){context.save();context.globalAlpha=.065;context.drawImage(clinicWatermark,WIDTH/2-125,boxY+boxHeight/2-125,250,250);context.restore();}
   context.strokeStyle = plum;
   context.lineWidth = 2.5;
   context.strokeRect(MARGIN, boxY, CONTENT_WIDTH, boxHeight);
@@ -233,7 +228,7 @@ function drawPageTwo(input: PhotoReportInput, date: string, logo: HTMLImageEleme
   canvas.height = pageHeight;
   const context = canvas.getContext("2d");
   if (!context) throw new Error("No fue posible generar la segunda página del reporte.");
-  fillPage(context, pageHeight, "Resultados y mediciones", 2, date, input, logo, bird, watermark, clinicLogo, clinicWatermark);
+  fillPage(context, pageHeight, "Resultados y mediciones", 2, date, input, logo, bird, watermark, null, null);
 
   context.fillStyle = BLACK;
   context.font = "bold 21px Arial, sans-serif";
