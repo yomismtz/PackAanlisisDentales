@@ -224,10 +224,10 @@ function drawPageFrame(
   let output = rectangle(0, 0, PAGE_W, PAGE_H, toRgb(palette.background), null);
   // Encabezado compacto: logo de la paleta a la izquierda, marca en el centro y fecha a la derecha.
   output += rectangle(27, 27, PAGE_W - 54, PAGE_H - 54, null, plum, 1.15);
-  if (hasClinicLogo) output += "q 48 0 0 48 43 772 cm /ClinicLogo Do Q\\n";
+  if (hasClinicLogo) output += "q 48 0 0 48 43 772 cm /ClinicLogo Do Q\n";
   output += text("YOM DENTAL", hasClinicLogo ? 101 : 48, 795, 17, "F2", primary);
   output += text("ANÁLISIS DENTALES", hasClinicLogo ? 101 : 48, 779, 7.5, "F2", plum);
-  if (hasPaletteIcon) output += "q 24 0 0 24 530 780 cm /Bird Do Q\\n";
+  if (hasPaletteIcon) output += "q 24 0 0 24 530 780 cm /Bird Do Q\n";
   output += text("Fecha: " + generatedAt, 340, 785, 6.2, "F1", muted);
   output += text(pageTitle.toUpperCase(), 48, 738, 12, "F2", primary);
   output += line(48, 725, PAGE_W - 48, 725, accent, 1.25);
@@ -299,7 +299,7 @@ function createPdf(input: PhotoReportInput): Uint8Array {
   const boxW = PAGE_W - 96;
   const boxH = 224;
   page1 += rectangle(boxX, boxY, boxW, boxH, mint, plum, 1.2);
-  if (clinicWatermarkBytes) page1 += "q " + (boxW - 30).toFixed(2) + " 0 0 " + (boxH - 30).toFixed(2) + " " + (boxX + 15).toFixed(2) + " " + (boxY + 15).toFixed(2) + " cm /ClinicWatermark Do Q\\n";
+  if (clinicWatermarkBytes) page1 += "q " + (boxW - 30).toFixed(2) + " 0 0 " + (boxH - 30).toFixed(2) + " " + (boxX + 15).toFixed(2) + " " + (boxY + 15).toFixed(2) + " cm /ClinicWatermark Do Q\n";
   
   page1 += text("CONCLUSIONES DEL REPORTE", boxX + 15, boxY + boxH - 23, 10, "F2", plum);
   page1 += line(boxX + 15, boxY + boxH - 33, boxX + boxW - 15, boxY + boxH - 33, plum, 0.55);
