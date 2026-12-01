@@ -402,7 +402,7 @@ function App() {
     <main className="shell">
       <header className="topbar">
         <button className="brand-button" onClick={returnHome} aria-label="Volver al inicio">
-          <img className="brand-mark" src="/yomdental-logo.svg" alt="" />
+          <img className="brand-mark" src="/Logotipo Yom Dental con Colibrí.png" alt="" />
           <span className="brand-copy"><strong>YOM DENTAL</strong><small>ANÁLISIS DENTALES</small></span>
         </button>
         <div className="yomdental-mark" role="img" aria-label="YomDental · consultorio de la Dra. Yomira Salgado Martínez" />
@@ -434,7 +434,7 @@ function App() {
       {screen === "home" ? (
         <>
           <section className="hero">
-            <img className="hero-logo" src="/yomdental-logo.svg" alt="Yom Dental · Análisis Dentales" />
+            <img className="hero-logo" src="/Logotipo Yom Dental con Colibrí.png" alt="Yom Dental · Análisis Dentales" />
             <h1 className="hero-slogan">Observa <span>·</span> Analiza <span>·</span> Integra</h1>
             <p className="hero-description">Herramientas de análisis odontológico en un solo entorno. Los estudios se procesan localmente en este navegador.</p>
           </section>
@@ -480,7 +480,7 @@ function App() {
           <div className="analysis-heading">
             <div>
               <button className="text-button" onClick={returnHome}>← Volver al inicio</button>
-              <p className="eyebrow">AVIS · HERRAMIENTA WEB</p>
+              <p className="eyebrow">YOM DENTAL · ANÁLISIS DENTALES</p>
               <h1>Análisis fotográfico</h1>
               <p>Selecciona el tipo de análisis, carga la fotografía indicada y coloca los puntos anatómicos para obtener las mediciones.</p>
             </div>
