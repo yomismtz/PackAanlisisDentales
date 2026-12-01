@@ -329,8 +329,8 @@ function App() {
         logoDataUrl: await loadAvisLogoDataUrl(activePalette.colors.background),
         clinicLogoDataUrl: await loadYomDentalLogoDataUrl(activePalette.colors, activePalette.clinicLogoImage),
         clinicWatermarkDataUrl: await loadYomDentalWatermarkDataUrl(activePalette.colors, activePalette.clinicLogoImage),
-        birdIconDataUrl: await loadAvisBirdIconDataUrl(activePalette.birdImage),
-        birdWatermarkDataUrl: await loadAvisBirdWatermarkDataUrl(activePalette.birdImage),
+        birdIconDataUrl: await loadAvisBirdIconDataUrl(activePalette.birdImage, activePalette.colors.background),
+        birdWatermarkDataUrl: await loadAvisBirdWatermarkDataUrl(activePalette.birdImage, activePalette.colors.background),
       };
 
       let blob: Blob;
