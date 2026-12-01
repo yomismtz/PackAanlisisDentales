@@ -51,7 +51,7 @@ export default function Panoramic({ onBack }: { onBack: () => void }) {
 
   if (analysisType === "levandoski") return <Levandoski onBack={() => setAnalysisType("select")} />;
   if (analysisType === "select") return <section className="analysis-page">
-    <div className="analysis-heading"><div><button className="text-button" onClick={onBack}>← Volver al inicio</button><p className="eyebrow">AVIS · ANÁLISIS PANORÁMICO</p><h1>Radiografía panorámica</h1><p>Selecciona el tipo de análisis que deseas realizar.</p></div></div>
+    <div className="analysis-heading"><div><button className="text-button" onClick={onBack}>← Volver al inicio</button><p className="eyebrow">YOM DENTAL · ANÁLISIS PANORÁMICO</p><h1>Radiografía panorámica</h1><p>Selecciona el tipo de análisis que deseas realizar.</p></div></div>
     <div className="workspace">
       <button className="panel" style={{textAlign:"left",cursor:"pointer",minHeight:180}} onClick={() => setAnalysisType("systematic")}><h2>Análisis sistemático</h2><p>Revisión estructurada en 16 fases: calidad técnica, orientación, anatomía, dentición, soporte óseo y hallazgos.</p><strong>Iniciar revisión sistemática →</strong></button>
       <button className="panel" style={{textAlign:"left",cursor:"pointer",minHeight:180}} onClick={() => setAnalysisType("levandoski")}><h2>Análisis de Levandoski</h2><p>Colocación de puntos anatómicos, trazado de líneas, mediciones bilaterales y cálculo de discrepancias derecha-izquierda.</p><strong>Iniciar análisis de Levandoski →</strong></button>
@@ -87,7 +87,7 @@ export default function Panoramic({ onBack }: { onBack: () => void }) {
 
   function exportJson() {
     const payload = {
-      application: "AVIS",
+      application: "Yom Dental · Análisis Dentales",
       analysis: "Revisión sistemática de radiografía panorámica",
       fileName, imageSize, status, review: REVIEW.map((item) => ({ phase: item.title, finding: answers[item.id] ?? "Pendiente", detail: details[item.id] ?? "" })),
       presentTeethFDI: presentTeeth,
@@ -95,7 +95,7 @@ export default function Panoramic({ onBack }: { onBack: () => void }) {
     };
     const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
     const url = URL.createObjectURL(blob); const anchor = document.createElement("a");
-    anchor.href = url; anchor.download = "AVIS_Panoramica_resultados.json"; anchor.click(); URL.revokeObjectURL(url);
+    anchor.href = url; anchor.download = "YomDental_Panoramica_resultados.json"; anchor.click(); URL.revokeObjectURL(url);
   }
 
   async function exportReport() {
@@ -148,7 +148,7 @@ export default function Panoramic({ onBack }: { onBack: () => void }) {
         extension = format === "jpeg" ? "jpg" : "png";
       }
       const url = URL.createObjectURL(blob); const anchor = document.createElement("a");
-      anchor.href = url; anchor.download = `AVIS_Panoramica_reporte.${extension}`; anchor.click();
+      anchor.href = url; anchor.download = `YomDental_Panoramica_reporte.${extension}`; anchor.click();
       window.setTimeout(() => URL.revokeObjectURL(url), 2000); setError("");
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : "No fue posible generar el informe.");
@@ -156,7 +156,7 @@ export default function Panoramic({ onBack }: { onBack: () => void }) {
   }
 
   return <section className="analysis-page">
-    <div className="analysis-heading"><div><button className="text-button" onClick={() => setAnalysisType("select")}>← Cambiar tipo de análisis</button><p className="eyebrow">AVIS · HERRAMIENTA WEB</p><h1>Revisión sistemática panorámica</h1><p>Registra los hallazgos en las 16 fases. La imagen y los datos se procesan localmente.</p></div><span className="module-count">{completed}/16 fases </span></div>
+    <div className="analysis-heading"><div><button className="text-button" onClick={() => setAnalysisType("select")}>← Cambiar tipo de análisis</button><p className="eyebrow">YOM DENTAL · HERRAMIENTA WEB</p><h1>Revisión sistemática panorámica</h1><p>Registra los hallazgos en las 16 fases. La imagen y los datos se procesan localmente.</p></div><span className="module-count">{completed}/16 fases </span></div>
     <div className="guide"><strong>Revisión panorámica sistemática</strong><p>Registra calidad técnica, anatomía, dentición, soporte óseo y hallazgos. Selecciona una opción por fase y añade localización o descripción cuando sea necesario. Las fases son una guía académica, no una lectura diagnóstica automática.</p></div>
     <div className="workspace">
       <section className="panel photo-panel">
