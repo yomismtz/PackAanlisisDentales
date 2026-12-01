@@ -184,9 +184,9 @@ export async function loadYomDentalWatermarkDataUrl(palette: PaletteColors, sour
  await new Promise<void>((resolve,reject)=>{image.onload=()=>resolve();image.onerror=()=>reject(new Error("No fue posible cargar la marca de agua YomDental."));});
  const canvas=document.createElement("canvas");canvas.width=400;canvas.height=400;
  const context=canvas.getContext("2d");if(!context)throw new Error("No fue posible preparar la marca de agua YomDental.");
- context.fillStyle=palette.background;context.fillRect(0,0,400,400);
+ context.fillStyle=palette.mint;context.fillRect(0,0,400,400);
  const scale=Math.min(340/image.naturalWidth,340/image.naturalHeight),w=image.naturalWidth*scale,h=image.naturalHeight*scale;
- context.globalAlpha=0.10;context.drawImage(image,(400-w)/2,(400-h)/2,w,h);context.globalAlpha=1;
+ context.globalAlpha=0.075;context.drawImage(image,(400-w)/2,(400-h)/2,w,h);context.globalAlpha=1;
  return canvas.toDataURL("image/jpeg", 0.94);
 }
 export function loadAvisBirdIconDataUrl(source: string): Promise<string> {
