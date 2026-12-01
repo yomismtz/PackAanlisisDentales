@@ -224,14 +224,13 @@ function drawPageFrame(
   let output = rectangle(0, 0, PAGE_W, PAGE_H, toRgb(palette.background), null);
   if (hasBirdWatermark) output += "q 250 0 0 250 172 330 cm /Watermark Do Q\n";
   output += rectangle(27, 27, PAGE_W - 54, PAGE_H - 54, null, plum, 1.15);
-  if (hasLogo) output += "q 30 0 0 30 48 778 cm /Logo Do Q\n";
-  output += text("YOM DENTAL", hasLogo ? 84 : 48, 790, 19, "F2", primary);
-  output += text("ANÁLISIS DENTALES", hasLogo ? 183 : 147, 795, 8, "F2", plum);
-  if (hasClinicLogo) output += "q 40 0 0 40 486 773 cm /ClinicLogo Do Q\n";
-  if (hasPaletteIcon) output += "q 28 0 0 28 538 778 cm /Bird Do Q\n";
-  output += text("Fecha y hora del análisis: " + generatedAt, 300, 778, 7, "F1", muted);
-  output += text(pageTitle.toUpperCase(), 48, 750, 12, "F2", primary);
-  output += line(48, 738, PAGE_W - 48, 738, accent, 1.25);
+  if (hasClinicLogo) output += "q 66 0 0 66 48 758 cm /ClinicLogo Do Q\\n";
+  output += text("YOM DENTAL", hasClinicLogo ? 124 : 48, 790, 19, "F2", primary);
+  output += text("ANÁLISIS DENTALES", hasClinicLogo ? 124 : 48, 773, 8, "F2", plum);
+  if (hasPaletteIcon) output += "q 30 0 0 30 538 778 cm /Bird Do Q\\n";
+  output += text("Fecha: " + generatedAt, 330, 758, 6.5, "F1", muted);
+  output += text(pageTitle.toUpperCase(), 48, 738, 12, "F2", primary);
+  output += line(48, 725, PAGE_W - 48, 725, accent, 1.25);
   output += text(`Yom Dental · ${reportLabel} · Página ${pageNumber}`, 48, 58, 7, "F1", muted);
   output += text("Autoría: Dra. Yomira Salgado Martínez · YomDental", 48, 46, 6, "F1", muted);
   output += text("Cirujano Dentista · Especialidad en Ortodoncia · Maestría en Ciencias Odontológicas · Doctorado en Educación", 48, 35, 5.1, "F1", muted);
@@ -276,12 +275,12 @@ function createPdf(input: PhotoReportInput): Uint8Array {
   });
 
   // Página 1: fotografía anotada y conclusiones inmediatamente debajo.
-  let page1 = drawPageFrame("Imagen y trazado", 1, generatedAt, input.palette, input.reportLabel, Boolean(logoBytes), Boolean(clinicLogoBytes), Boolean(birdBytes), Boolean(watermarkBytes));
-  page1 += text(input.title, 48, 718, 10.5, "F2", primary);
-  page1 += text(input.horizontalGuides ? "Puntos anatómicos y líneas horizontales de referencia" : "Puntos anatómicos trazados sobre la fotografía", 48, 702, 8, "F1", muted);
-  page1 += text(`Imagen: ${input.fileName || "Fotografía cargada"} · ${input.photoWidth} × ${input.photoHeight} px`, 48, 687, 7.5, "F1", BLACK);
+  let page1 = drawPageFrame("Imagen y trazado", 1, generatedAt, input.palette, input.reportLabel, false, Boolean(clinicLogoBytes), Boolean(birdBytes), Boolean(watermarkBytes));
+  page1 += text(input.title, 48, 705, 10.5, "F2", primary);
+  page1 += text(input.horizontalGuides ? "Puntos anatómicos y líneas horizontales de referencia" : "Puntos anatómicos trazados sobre la fotografía", 48, 690, 8, "F1", muted);
+  page1 += text(`Imagen: ${input.fileName || "Fotografía cargada"} · ${input.photoWidth} × ${input.photoHeight} px`, 48, 676, 7.5, "F1", BLACK);
 
-  const photoBox = { x: 48, y: 313, width: PAGE_W - 96, height: 370 };
+  const photoBox = { x: 48, y: 300, width: PAGE_W - 96, height: 365 };
   const scale = Math.min(
     photoBox.width / input.photoWidth,
     photoBox.height / input.photoHeight,
@@ -301,7 +300,7 @@ function createPdf(input: PhotoReportInput): Uint8Array {
   const boxH = 224;
   page1 += rectangle(boxX, boxY, boxW, boxH, mint, plum, 1.2);
   if (clinicWatermarkBytes) page1 += "q " + (boxW - 30).toFixed(2) + " 0 0 " + (boxH - 30).toFixed(2) + " " + (boxX + 15).toFixed(2) + " " + (boxY + 15).toFixed(2) + " cm /ClinicWatermark Do Q\\n";
-  if (clinicLogoBytes) page1 += "q 22 0 0 22 " + (boxX + boxW - 37).toFixed(2) + " " + (boxY + boxH - 31).toFixed(2) + " cm /ClinicLogo Do Q\\n";
+  
   page1 += text("CONCLUSIONES DEL REPORTE", boxX + 15, boxY + boxH - 23, 10, "F2", plum);
   page1 += line(boxX + 15, boxY + boxH - 33, boxX + boxW - 15, boxY + boxH - 33, plum, 0.55);
 
@@ -414,7 +413,7 @@ function createPdf(input: PhotoReportInput): Uint8Array {
       ascii("\nendstream\nendobj\n"),
     ]));
   };
-  if (logoBytes && logoObjectId) appendImageObject(logoObjectId, 96, 96, logoBytes);
+  
   if (clinicLogoBytes && clinicLogoObjectId) appendImageObject(clinicLogoObjectId, 220, 220, clinicLogoBytes);
   if (birdBytes && birdObjectId) appendImageObject(birdObjectId, 128, 128, birdBytes);
   if (watermarkBytes && watermarkObjectId) appendImageObject(watermarkObjectId, 320, 320, watermarkBytes);
