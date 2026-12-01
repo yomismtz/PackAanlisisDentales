@@ -50,7 +50,7 @@ function fillPage(
   const primary = palette.primary;
   const accent = palette.accent;
   const muted = palette.muted;
-  context.fillStyle = "#FFFFFF";
+  context.fillStyle = palette.background;
   context.fillRect(0, 0, WIDTH, height);
   if (watermark) context.drawImage(watermark, WIDTH / 2 - 150, height / 2 - 150, 300, 300);
   if (clinicWatermark) { context.save(); context.globalAlpha = 0.07; context.drawImage(clinicWatermark, WIDTH / 2 - 170, height / 2 - 170, 340, 340); context.restore(); }
@@ -62,10 +62,10 @@ function fillPage(
   context.fillStyle = primary;
   context.font = "bold 44px Arial, sans-serif";
   context.textBaseline = "top";
-  context.fillText("AVIS", MARGIN + 65, 76);
+  context.fillText("YOM DENTAL", MARGIN + 65, 76);
   context.font = "bold 17px Arial, sans-serif";
   context.fillStyle = plum;
-  context.fillText("ANÁLISIS ODONTOLÓGICO INTEGRAL", MARGIN + 190, 91);
+  context.fillText("ANÁLISIS DENTALES", MARGIN + 230, 91);
   context.fillStyle = muted;
   context.font = "14px Arial, sans-serif";
   context.textAlign = "right";
@@ -87,7 +87,7 @@ function fillPage(
   context.stroke();
   context.fillStyle = muted;
   context.font = "14px Arial, sans-serif";
-  context.fillText(`AVIS · ${input.reportLabel || "Reporte"} · Página ${pageNumber}`, MARGIN, height - 76);
+  context.fillText(`Yom Dental · ${input.reportLabel || "Reporte"} · Página ${pageNumber}`, MARGIN, height - 76);
   context.font = "12px Arial, sans-serif";
   context.fillText("YomDental · Generado por la Dra. Yomira Salgado Martínez", MARGIN, height - 96);
   context.font = "10px Arial, sans-serif";
