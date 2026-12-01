@@ -326,7 +326,7 @@ function App() {
         generatedAt: new Date(),
         palette: activePalette.colors,
         paletteName: activePalette.name,
-        logoDataUrl: await loadAvisLogoDataUrl(),
+        logoDataUrl: await loadAvisLogoDataUrl(activePalette.colors.background),
         clinicLogoDataUrl: await loadYomDentalLogoDataUrl(activePalette.colors, activePalette.clinicLogoImage),
         clinicWatermarkDataUrl: await loadYomDentalWatermarkDataUrl(activePalette.colors, activePalette.clinicLogoImage),
         birdIconDataUrl: await loadAvisBirdIconDataUrl(activePalette.birdImage),
