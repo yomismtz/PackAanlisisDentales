@@ -173,6 +173,7 @@ export const AVIS_PALETTES: AvisPalette[] = [
     colors: {plum: "#F5F1E6", primary: "#2455C5", accent: "#21A9D6", mint: "#E53945",
       background: "#E53945", surface: "#FFFFFF", soft: "#F28B35", border: "#713F91",
       text: "#F5F1E6", muted: "#713F91",
+    },
   },
   {
     id: "flamenco",
@@ -184,6 +185,7 @@ export const AVIS_PALETTES: AvisPalette[] = [
     colors: {plum: "#FFF7F3", primary: "#F28CB5", accent: "#E94F8B", mint: "#F7D9DF",
       background: "#F7D9DF", surface: "#FFFFFF", soft: "#F3A47D", border: "#35313B",
       text: "#FFF7F3", muted: "#35313B",
+    },
   },
   {
     id: "tangara_paraiso",
@@ -195,6 +197,7 @@ export const AVIS_PALETTES: AvisPalette[] = [
     colors: {plum: "#F5F3E9", primary: "#164FA8", accent: "#087F65", mint: "#F0D52C",
       background: "#F0D52C", surface: "#FFFFFF", soft: "#F28B32", border: "#252B38",
       text: "#F5F3E9", muted: "#252B38",
+    },
   },
 ];
 
