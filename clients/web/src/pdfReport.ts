@@ -148,7 +148,7 @@ export async function loadAvisLogoDataUrl(background = "#F4F9F7"): Promise<strin
   });
 }
 
-function loadBirdRasterDataUrl(source: string, size: number, opacity: number): Promise<string> {
+function loadBirdRasterDataUrl(source: string, size: number, opacity: number, background = "#F4F9F7"): Promise<string> {
   return new Promise((resolve, reject) => {
     const image = new Image();
     image.onload = () => {
@@ -157,7 +157,7 @@ function loadBirdRasterDataUrl(source: string, size: number, opacity: number): P
       canvas.height = size;
       const context = canvas.getContext("2d");
       if (!context) { reject(new Error("No fue posible preparar el icono de la paleta.")); return; }
-      context.fillStyle = "#F4F9F7"; context.fillRect(0, 0, size, size);
+      context.fillStyle = background; context.fillRect(0, 0, size, size);
       const scale = Math.min(size / image.naturalWidth, size / image.naturalHeight);
       const width = image.naturalWidth * scale;
       const height = image.naturalHeight * scale;
@@ -189,12 +189,12 @@ export async function loadYomDentalWatermarkDataUrl(palette: PaletteColors, sour
  context.globalAlpha=0.075;context.drawImage(image,(400-w)/2,(400-h)/2,w,h);context.globalAlpha=1;
  return canvas.toDataURL("image/jpeg", 0.94);
 }
-export function loadAvisBirdIconDataUrl(source: string): Promise<string> {
-  return loadBirdRasterDataUrl(source, 128, 1);
+export function loadAvisBirdIconDataUrl(source: string, background = "#F4F9F7"): Promise<string> {
+  return loadBirdRasterDataUrl(source, 128, 1, background);
 }
 
-export function loadAvisBirdWatermarkDataUrl(source: string): Promise<string> {
-  return loadBirdRasterDataUrl(source, 320, 0.075);
+export function loadAvisBirdWatermarkDataUrl(source: string, background = "#F4F9F7"): Promise<string> {
+  return loadBirdRasterDataUrl(source, 320, 0.45, background);
 }
 
 function ascii(value: string): Uint8Array {
