@@ -227,8 +227,9 @@ function drawPageFrame(
   if (hasClinicLogo) output += "q 48 0 0 48 43 772 cm /ClinicLogo Do Q\n";
   output += text("YOM DENTAL", hasClinicLogo ? 101 : 48, 795, 17, "F2", primary);
   output += text("ANÁLISIS DENTALES", hasClinicLogo ? 101 : 48, 779, 7.5, "F2", plum);
-  if (hasPaletteIcon) output += "q 24 0 0 24 530 780 cm /Bird Do Q\n";
-  output += text("Fecha: " + generatedAt, 340, 785, 6.2, "F1", muted);
+  output += text("Fecha: " + generatedAt, 320, 785, 5.8, "F1", muted);
+  if (hasLogo) output += "q 28 0 0 28 500 779 cm /Logo Do Q\n";
+  if (hasPaletteIcon) output += "q 25 0 0 25 540 780 cm /Bird Do Q\n";
   output += text(pageTitle.toUpperCase(), 48, 738, 12, "F2", primary);
   output += line(48, 725, PAGE_W - 48, 725, accent, 1.25);
   output += text(`Yom Dental · ${reportLabel} · Página ${pageNumber}`, 48, 58, 7, "F1", muted);
@@ -275,7 +276,7 @@ function createPdf(input: PhotoReportInput): Uint8Array {
   });
 
   // Página 1: fotografía anotada y conclusiones inmediatamente debajo.
-  let page1 = drawPageFrame("Imagen y trazado", 1, generatedAt, input.palette, input.reportLabel, false, Boolean(clinicLogoBytes), Boolean(birdBytes), Boolean(watermarkBytes));
+  let page1 = drawPageFrame("Imagen y trazado", 1, generatedAt, input.palette, input.reportLabel, Boolean(logoBytes), Boolean(clinicLogoBytes), Boolean(birdBytes), Boolean(watermarkBytes));
   page1 += text(input.title, 48, 705, 10.5, "F2", primary);
   page1 += text(input.horizontalGuides ? "Puntos anatómicos y líneas horizontales de referencia" : "Puntos anatómicos trazados sobre la fotografía", 48, 690, 8, "F1", muted);
   page1 += text(`Imagen: ${input.fileName || "Fotografía cargada"} · ${input.photoWidth} × ${input.photoHeight} px`, 48, 676, 7.5, "F1", BLACK);
@@ -326,7 +327,7 @@ function createPdf(input: PhotoReportInput): Uint8Array {
   }
 
   // Página 2: tabla completa de mediciones y registro complementario.
-  let page2 = drawPageFrame("Resultados y mediciones", 2, generatedAt, input.palette, input.reportLabel, false, Boolean(clinicLogoBytes), Boolean(birdBytes), false);
+  let page2 = drawPageFrame("Resultados y mediciones", 2, generatedAt, input.palette, input.reportLabel, Boolean(logoBytes), Boolean(clinicLogoBytes), Boolean(birdBytes), false);
   page2 += text(input.title, 48, 704, 10, "F2", primary);
   page2 += text(`Estado: ${input.status} · Unidad de distancia: píxeles relativos (px)`, 48, 688, 8, "F1", BLACK);
   page2 += text("Las medidas fotográficas son relativas a la imagen y no equivalen a milímetros.", 48, 674, 7.5, "F1", muted);
@@ -414,6 +415,7 @@ function createPdf(input: PhotoReportInput): Uint8Array {
     ]));
   };
   
+  if (logoBytes && logoObjectId) appendImageObject(logoObjectId, 96, 96, logoBytes);
   if (clinicLogoBytes && clinicLogoObjectId) appendImageObject(clinicLogoObjectId, 220, 220, clinicLogoBytes);
   if (birdBytes && birdObjectId) appendImageObject(birdObjectId, 128, 128, birdBytes);
   if (watermarkBytes && watermarkObjectId) appendImageObject(watermarkObjectId, 320, 320, watermarkBytes);
