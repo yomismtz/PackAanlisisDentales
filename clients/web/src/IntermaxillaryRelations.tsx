@@ -267,7 +267,7 @@ export default function IntermaxillaryRelations({ onBack, paletteId }: { onBack:
 
   function exportJson() {
     const payload = {
-      application: "AVIS · Análisis Odontológico Integral",
+      application: "YOM DENTAL · Análisis Odontológico Integral",
       analysis: "Relaciones intermaxilares · Análisis de modelos",
       dentition,
       views: ALL_VIEWS.map(view => ({
@@ -289,7 +289,7 @@ export default function IntermaxillaryRelations({ onBack, paletteId }: { onBack:
     const url = URL.createObjectURL(blob);
     const anchor = document.createElement("a");
     anchor.href = url;
-    anchor.download = "AVIS_Relaciones_Intermaxilares.json";
+    anchor.download = "YomDental_Relaciones_Intermaxilares.json";
     anchor.click();
     window.setTimeout(() => URL.revokeObjectURL(url), 1500);
   }
@@ -340,7 +340,7 @@ export default function IntermaxillaryRelations({ onBack, paletteId }: { onBack:
       const url = URL.createObjectURL(blob);
       const anchor = document.createElement("a");
       anchor.href = url;
-      anchor.download = "AVIS_Relaciones_Intermaxilares.pdf";
+      anchor.download = "YomDental_Relaciones_Intermaxilares.pdf";
       anchor.click();
       window.setTimeout(() => URL.revokeObjectURL(url), 1500);
       setError("");
@@ -357,7 +357,7 @@ export default function IntermaxillaryRelations({ onBack, paletteId }: { onBack:
     <div className="analysis-heading">
       <div>
         <button className="text-button" onClick={onBack}>← Volver a métodos de modelos</button>
-        <p className="eyebrow">AVIS · MODELOS DENTALES</p>
+        <p className="eyebrow">YOM DENTAL · MODELOS DENTALES</p>
         <h1>Relaciones intermaxilares</h1>
         <p>Fotografías estandarizadas, registro de puntos y evaluación sagital, vertical y transversal.</p>
       </div>
@@ -472,7 +472,7 @@ export default function IntermaxillaryRelations({ onBack, paletteId }: { onBack:
                 <label className="visual-field"><span>Porcentaje mínimo de referencia</span><input type="number" min="0" max="100" value={overbiteMin} onChange={event => setOverbiteMin(event.target.value)}/></label>
                 <label className="visual-field"><span>Porcentaje máximo de referencia</span><input type="number" min="0" max="100" value={overbiteMax} onChange={event => setOverbiteMax(event.target.value)}/></label>
               </div>
-              <p className="clinical-note">Configura el intervalo de referencia que utilizarás para esta dentición y método. No hay un único intervalo porcentual aplicable a todas las edades. Sin escala equivalente, AVIS no declara el porcentaje como válido.</p>
+              <p className="clinical-note">Configura el intervalo de referencia que utilizarás para esta dentición y método. No hay un único intervalo porcentual aplicable a todas las edades. Sin escala equivalente, Yom Dental no declara el porcentaje como válido.</p>
               <div className="visual-grid">
                 <label className="visual-field"><span>Mordida abierta posterior derecha</span><select value={rightOpenBite} onChange={event => setRightOpenBite(event.target.value)}><option>Sí</option><option>No</option></select></label>
                 <label className="visual-field"><span>Mordida abierta posterior izquierda</span><select value={leftOpenBite} onChange={event => setLeftOpenBite(event.target.value)}><option>Sí</option><option>No</option></select></label>
