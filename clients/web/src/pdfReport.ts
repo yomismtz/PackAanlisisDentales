@@ -140,7 +140,10 @@ export async function loadAvisLogoDataUrl(background = "#F4F9F7"): Promise<strin
       const context = canvas.getContext("2d");
       if (!context) { reject(new Error("No fue posible preparar el logotipo de Yom Dental.")); return; }
       context.fillStyle = background; context.fillRect(0, 0, 96, 96);
-      context.drawImage(image, 0, 0, 96, 96);
+      const scale = Math.min(88 / image.naturalWidth, 88 / image.naturalHeight);
+      const width = image.naturalWidth * scale;
+      const height = image.naturalHeight * scale;
+      context.drawImage(image, (96 - width) / 2, (96 - height) / 2, width, height);
       resolve(canvas.toDataURL("image/jpeg", 0.94));
     };
     image.onerror = () => reject(new Error("No fue posible cargar el logotipo de Yom Dental."));
@@ -194,7 +197,7 @@ export function loadAvisBirdIconDataUrl(source: string, background = "#F4F9F7"):
 }
 
 export function loadAvisBirdWatermarkDataUrl(source: string, background = "#F4F9F7"): Promise<string> {
-  return loadBirdRasterDataUrl(source, 320, 0.45, background);
+  return loadBirdRasterDataUrl(source, 420, 0.10, background);
 }
 
 function ascii(value: string): Uint8Array {
@@ -222,14 +225,16 @@ function drawPageFrame(
   const accent = toRgb(palette.accent);
   const muted = toRgb(palette.muted);
   let output = rectangle(0, 0, PAGE_W, PAGE_H, toRgb(palette.background), null);
-  // Encabezado compacto: logo de la paleta a la izquierda, marca en el centro y fecha a la derecha.
+  // Encabezado: icono oficial de la aplicación y nombre de la marca.
   output += rectangle(27, 27, PAGE_W - 54, PAGE_H - 54, null, plum, 1.15);
-  if (hasClinicLogo) output += "q 48 0 0 48 43 772 cm /ClinicLogo Do Q\n";
-  output += text("YOM DENTAL", hasClinicLogo ? 101 : 48, 795, 17, "F2", primary);
-  output += text("ANÁLISIS DENTALES", hasClinicLogo ? 101 : 48, 779, 7.5, "F2", plum);
+  if (hasLogo) output += "q 42 0 0 42 43 773 cm /Logo Do Q\\n";
+  output += text("YOM DENTAL", hasLogo ? 94 : 48, 795, 17, "F2", primary);
+  output += text("ANÁLISIS DENTALES", hasLogo ? 94 : 48, 779, 7.5, "F2", plum);
   output += text("Fecha: " + generatedAt, 320, 785, 5.8, "F1", muted);
-  if (hasLogo) output += "q 28 0 0 28 500 779 cm /Logo Do Q\n";
-  if (hasPaletteIcon) output += "q 25 0 0 25 540 780 cm /Bird Do Q\n";
+  // Logotipo clínico de la paleta activa en el pie derecho.
+  if (hasClinicLogo) output += "q 42 0 0 42 505 35 cm /ClinicLogo Do Q\\n";
+  // Marca de agua del ave, discreta y detrás del contenido de ambas páginas.
+  if (hasBirdWatermark) output += "q 230 0 0 230 182 305 cm /Watermark Do Q\\n";
   output += text(pageTitle.toUpperCase(), 48, 738, 12, "F2", primary);
   output += line(48, 725, PAGE_W - 48, 725, accent, 1.25);
   output += text(`Yom Dental · ${reportLabel} · Página ${pageNumber}`, 48, 58, 7, "F1", muted);
@@ -327,7 +332,7 @@ function createPdf(input: PhotoReportInput): Uint8Array {
   }
 
   // Página 2: tabla completa de mediciones y registro complementario.
-  let page2 = drawPageFrame("Resultados y mediciones", 2, generatedAt, input.palette, input.reportLabel, Boolean(logoBytes), Boolean(clinicLogoBytes), Boolean(birdBytes), false);
+  let page2 = drawPageFrame("Resultados y mediciones", 2, generatedAt, input.palette, input.reportLabel, Boolean(logoBytes), Boolean(clinicLogoBytes), Boolean(birdBytes), Boolean(watermarkBytes));
   page2 += text(input.title, 48, 704, 10, "F2", primary);
   page2 += text(`Estado: ${input.status} · Unidad de distancia: píxeles relativos (px)`, 48, 688, 8, "F1", BLACK);
   page2 += text("Las medidas fotográficas son relativas a la imagen y no equivalen a milímetros.", 48, 674, 7.5, "F1", muted);
