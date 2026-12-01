@@ -143,7 +143,7 @@ export async function loadAvisLogoDataUrl(): Promise<string> {
       resolve(canvas.toDataURL("image/jpeg", 0.94));
     };
     image.onerror = () => reject(new Error("No fue posible cargar el logotipo de Yom Dental."));
-    image.src = "/yomdental-logo.svg";
+    image.src = "/Logotipo Yom Dental con Colibrí.png";
   });
 }
 
@@ -156,8 +156,7 @@ function loadBirdRasterDataUrl(source: string, size: number, opacity: number): P
       canvas.height = size;
       const context = canvas.getContext("2d");
       if (!context) { reject(new Error("No fue posible preparar el icono de la paleta.")); return; }
-      context.fillStyle = "#FFFFFF";
-      context.fillRect(0, 0, size, size);
+      context.clearRect(0, 0, size, size);
       const scale = Math.min(size / image.naturalWidth, size / image.naturalHeight);
       const width = image.naturalWidth * scale;
       const height = image.naturalHeight * scale;
@@ -170,24 +169,24 @@ function loadBirdRasterDataUrl(source: string, size: number, opacity: number): P
   });
 }
 
-export async function loadYomDentalLogoDataUrl(palette: PaletteColors, source = "/yomdental-logo.svg"): Promise<string> {
+export async function loadYomDentalLogoDataUrl(palette: PaletteColors, source = "/Logotipo Yom Dental con Colibrí.png"): Promise<string> {
  const image=new Image(); image.src=source;
  await new Promise<void>((resolve,reject)=>{image.onload=()=>resolve();image.onerror=()=>reject(new Error("No fue posible cargar el logotipo de YomDental."));});
  const canvas=document.createElement("canvas");canvas.width=220;canvas.height=220;
  const context=canvas.getContext("2d");if(!context)throw new Error("No fue posible preparar el logotipo de YomDental.");
- context.fillStyle="#FFFFFF";context.fillRect(0,0,220,220);
+ context.clearRect(0,0,220,220);
  const scale=Math.min(204/image.naturalWidth,204/image.naturalHeight),w=image.naturalWidth*scale,h=image.naturalHeight*scale;
  context.drawImage(image,(220-w)/2,(220-h)/2,w,h);return canvas.toDataURL("image/jpeg",.92);
 }
-export async function loadYomDentalWatermarkDataUrl(palette: PaletteColors, source = "/yomdental-logo.svg"): Promise<string> {
+export async function loadYomDentalWatermarkDataUrl(palette: PaletteColors, source = "/Logotipo Yom Dental con Colibrí.png"): Promise<string> {
  const image=new Image();image.src=source;
  await new Promise<void>((resolve,reject)=>{image.onload=()=>resolve();image.onerror=()=>reject(new Error("No fue posible cargar la marca de agua YomDental."));});
  const canvas=document.createElement("canvas");canvas.width=400;canvas.height=400;
  const context=canvas.getContext("2d");if(!context)throw new Error("No fue posible preparar la marca de agua YomDental.");
- context.fillStyle=palette.mint;context.fillRect(0,0,400,400);
+ context.clearRect(0,0,400,400);
  const scale=Math.min(340/image.naturalWidth,340/image.naturalHeight),w=image.naturalWidth*scale,h=image.naturalHeight*scale;
  context.globalAlpha=0.10;context.drawImage(image,(400-w)/2,(400-h)/2,w,h);context.globalAlpha=1;
- return canvas.toDataURL("image/jpeg", 0.94);
+ return canvas.toDataURL("image/png");
 }
 export function loadAvisBirdIconDataUrl(source: string): Promise<string> {
   return loadBirdRasterDataUrl(source, 128, 1);
@@ -225,14 +224,14 @@ function drawPageFrame(
   if (hasBirdWatermark) output += "q 250 0 0 250 172 330 cm /Watermark Do Q\n";
   output += rectangle(27, 27, PAGE_W - 54, PAGE_H - 54, null, plum, 1.15);
   if (hasLogo) output += "q 30 0 0 30 48 778 cm /Logo Do Q\n";
-  output += text("AVIS", hasLogo ? 84 : 48, 790, 19, "F2", primary);
-  output += text("ANÁLISIS ODONTOLÓGICO INTEGRAL", hasLogo ? 137 : 101, 795, 8, "F2", plum);
+  output += text("YOM DENTAL", hasLogo ? 84 : 48, 790, 19, "F2", primary);
+  output += text("ANÁLISIS DENTALES", hasLogo ? 183 : 147, 795, 8, "F2", plum);
   if (hasClinicLogo) output += "q 40 0 0 40 486 773 cm /ClinicLogo Do Q\n";
   if (hasPaletteIcon) output += "q 28 0 0 28 538 778 cm /Bird Do Q\n";
   output += text("Fecha y hora del análisis: " + generatedAt, 300, 778, 7, "F1", muted);
   output += text(pageTitle.toUpperCase(), 48, 750, 12, "F2", primary);
   output += line(48, 738, PAGE_W - 48, 738, accent, 1.25);
-  output += text(`AVIS · ${reportLabel} · Página ${pageNumber}`, 48, 58, 7, "F1", muted);
+  output += text(`Yom Dental · ${reportLabel} · Página ${pageNumber}`, 48, 58, 7, "F1", muted);
   output += text("Autoría: Dra. Yomira Salgado Martínez · YomDental", 48, 46, 6, "F1", muted);
   output += text("Cirujano Dentista · Especialidad en Ortodoncia · Maestría en Ciencias Odontológicas · Doctorado en Educación", 48, 35, 5.1, "F1", muted);
   return output;
