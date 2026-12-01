@@ -222,13 +222,13 @@ function drawPageFrame(
   const accent = toRgb(palette.accent);
   const muted = toRgb(palette.muted);
   let output = rectangle(0, 0, PAGE_W, PAGE_H, toRgb(palette.background), null);
-  if (hasBirdWatermark) output += "q 250 0 0 250 172 330 cm /Watermark Do Q\n";
+  // Encabezado compacto: logo de la paleta a la izquierda, marca en el centro y fecha a la derecha.
   output += rectangle(27, 27, PAGE_W - 54, PAGE_H - 54, null, plum, 1.15);
-  if (hasClinicLogo) output += "q 66 0 0 66 48 758 cm /ClinicLogo Do Q\\n";
-  output += text("YOM DENTAL", hasClinicLogo ? 124 : 48, 790, 19, "F2", primary);
-  output += text("ANÁLISIS DENTALES", hasClinicLogo ? 124 : 48, 773, 8, "F2", plum);
-  if (hasPaletteIcon) output += "q 30 0 0 30 538 778 cm /Bird Do Q\\n";
-  output += text("Fecha: " + generatedAt, 330, 758, 6.5, "F1", muted);
+  if (hasClinicLogo) output += "q 48 0 0 48 43 772 cm /ClinicLogo Do Q\\n";
+  output += text("YOM DENTAL", hasClinicLogo ? 101 : 48, 795, 17, "F2", primary);
+  output += text("ANÁLISIS DENTALES", hasClinicLogo ? 101 : 48, 779, 7.5, "F2", plum);
+  if (hasPaletteIcon) output += "q 24 0 0 24 530 780 cm /Bird Do Q\\n";
+  output += text("Fecha: " + generatedAt, 340, 785, 6.2, "F1", muted);
   output += text(pageTitle.toUpperCase(), 48, 738, 12, "F2", primary);
   output += line(48, 725, PAGE_W - 48, 725, accent, 1.25);
   output += text(`Yom Dental · ${reportLabel} · Página ${pageNumber}`, 48, 58, 7, "F1", muted);
@@ -326,17 +326,17 @@ function createPdf(input: PhotoReportInput): Uint8Array {
   }
 
   // Página 2: tabla completa de mediciones y registro complementario.
-  let page2 = drawPageFrame("Resultados y mediciones", 2, generatedAt, input.palette, input.reportLabel, Boolean(logoBytes), Boolean(clinicLogoBytes), Boolean(birdBytes), Boolean(watermarkBytes));
-  page2 += text(input.title, 48, 732, 10, "F2", primary);
-  page2 += text(`Estado: ${input.status} · Unidad de distancia: píxeles relativos (px)`, 48, 716, 8, "F1", BLACK);
-  page2 += text("Las medidas fotográficas son relativas a la imagen y no equivalen a milímetros.", 48, 702, 7.5, "F1", muted);
+  let page2 = drawPageFrame("Resultados y mediciones", 2, generatedAt, input.palette, input.reportLabel, false, Boolean(clinicLogoBytes), Boolean(birdBytes), false);
+  page2 += text(input.title, 48, 704, 10, "F2", primary);
+  page2 += text(`Estado: ${input.status} · Unidad de distancia: píxeles relativos (px)`, 48, 688, 8, "F1", BLACK);
+  page2 += text("Las medidas fotográficas son relativas a la imagen y no equivalen a milímetros.", 48, 674, 7.5, "F1", muted);
 
   const tableX = 48;
   const tableW = PAGE_W - 96;
   const columns = [tableX + 9, tableX + 177, tableX + 270];
   const maxChars = [31, 17, 51];
   const widths = [160, 86, tableW - 246];
-  let y = 678;
+  let y = 650;
   page2 += rectangle(tableX, y - 22, tableW, 22, soft, plum, 0.75);
   page2 += text("MEDICIÓN", columns[0], y - 14, 7.2, "F2", plum);
   page2 += text("RESULTADO", columns[1], y - 14, 7.2, "F2", plum);
