@@ -130,7 +130,7 @@ function base64ToBytes(dataUrl: string): Uint8Array {
 }
 
 
-export async function loadAvisLogoDataUrl(): Promise<string> {
+export async function loadAvisLogoDataUrl(background = "#F4F9F7"): Promise<string> {
   return new Promise((resolve, reject) => {
     const image = new Image();
     image.onload = () => {
@@ -139,6 +139,7 @@ export async function loadAvisLogoDataUrl(): Promise<string> {
       canvas.height = 96;
       const context = canvas.getContext("2d");
       if (!context) { reject(new Error("No fue posible preparar el logotipo de Yom Dental.")); return; }
+      context.fillStyle = background; context.fillRect(0, 0, 96, 96);
       context.drawImage(image, 0, 0, 96, 96);
       resolve(canvas.toDataURL("image/jpeg", 0.94));
     };
