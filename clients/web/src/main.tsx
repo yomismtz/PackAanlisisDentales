@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
+import { Capacitor } from "@capacitor/core";
 import { createRoot } from "react-dom/client";
 import "./style.css";
 import { buildPhotoReportPdf, loadAvisLogoDataUrl, loadAvisBirdIconDataUrl, loadAvisBirdWatermarkDataUrl, loadYomDentalLogoDataUrl, loadYomDentalWatermarkDataUrl } from "./pdfReport";
@@ -501,7 +502,7 @@ function App() {
               <div className="panel-heading"><div><h2>Fotografía y puntos</h2><p>Selecciona un punto y después haz clic sobre la imagen.</p></div></div>
               <label className="upload-control">
                 <span>＋ Cargar fotografía</span>
-                <input type="file" accept="image/*" onChange={handleImage} />
+                <input type="file" capture={Capacitor.isNativePlatform() ? "environment" : undefined} accept="image/*" onChange={handleImage} />
               </label>
               {fileName && imageSize && <div className="file-meta"><strong>{fileName}</strong><span>{imageSize.width} × {imageSize.height} px</span></div>}
               {imageError && <p className="error-text" role="alert">{imageError}</p>}
