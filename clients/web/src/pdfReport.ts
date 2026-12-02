@@ -197,7 +197,7 @@ export function loadAvisBirdIconDataUrl(source: string, background = "#F4F9F7"):
 }
 
 export function loadAvisBirdWatermarkDataUrl(source: string, background = "#F4F9F7"): Promise<string> {
-  return loadBirdRasterDataUrl(source, 420, 0.10, background);
+  return loadBirdRasterDataUrl(source, 320, 0.10, background);
 }
 
 function ascii(value: string): Uint8Array {
@@ -227,14 +227,14 @@ function drawPageFrame(
   let output = rectangle(0, 0, PAGE_W, PAGE_H, toRgb(palette.background), null);
   // Encabezado: icono oficial de la aplicación y nombre de la marca.
   output += rectangle(27, 27, PAGE_W - 54, PAGE_H - 54, null, plum, 1.15);
-  if (hasLogo) output += "q 42 0 0 42 43 773 cm /Logo Do Q\\n";
+  if (hasLogo) output += "q 42 0 0 42 43 773 cm /Logo Do Q\n";
   output += text("YOM DENTAL", hasLogo ? 94 : 48, 795, 17, "F2", primary);
   output += text("ANÁLISIS DENTALES", hasLogo ? 94 : 48, 779, 7.5, "F2", plum);
   output += text("Fecha: " + generatedAt, 320, 785, 5.8, "F1", muted);
   // Logotipo clínico de la paleta activa en el pie derecho.
-  if (hasClinicLogo) output += "q 42 0 0 42 505 35 cm /ClinicLogo Do Q\\n";
+  if (hasClinicLogo) output += "q 42 0 0 42 505 35 cm /ClinicLogo Do Q\n";
   // Marca de agua del ave, discreta y detrás del contenido de ambas páginas.
-  if (hasBirdWatermark) output += "q 230 0 0 230 182 305 cm /Watermark Do Q\\n";
+  if (hasBirdWatermark) output += "q 230 0 0 230 182 305 cm /Watermark Do Q\n";
   output += text(pageTitle.toUpperCase(), 48, 738, 12, "F2", primary);
   output += line(48, 725, PAGE_W - 48, 725, accent, 1.25);
   output += text(`Yom Dental · ${reportLabel} · Página ${pageNumber}`, 48, 58, 7, "F1", muted);
