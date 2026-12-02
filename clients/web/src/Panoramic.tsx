@@ -1,4 +1,5 @@
 import React, { useMemo, useRef, useState } from "react";
+import { Capacitor } from "@capacitor/core";
 import { buildPhotoReportPdf, loadAvisLogoDataUrl, loadAvisBirdIconDataUrl, loadAvisBirdWatermarkDataUrl, loadYomDentalLogoDataUrl, loadYomDentalWatermarkDataUrl } from "./pdfReport";
 import { renderPhotoReportImage } from "./reportImage";
 import { getAvisPalette } from "./themePalettes";
@@ -161,7 +162,7 @@ export default function Panoramic({ onBack }: { onBack: () => void }) {
     <div className="workspace">
       <section className="panel photo-panel">
         <div className="panel-heading"><div><h2>Imagen panorámica</h2><p>Carga el archivo original para incorporarlo al reporte.</p></div></div>
-        <label className="upload-control"><span>＋ Cargar radiografía panorámica</span><input ref={fileRef} type="file" accept="image/*" onChange={loadImage}/></label>
+        <label className="upload-control"><span>＋ Cargar radiografía panorámica</span><input ref={fileRef} type="file" capture={Capacitor.isNativePlatform() ? "environment" : undefined} accept="image/*" onChange={loadImage}/></label>
         {fileName && imageSize && <div className="file-meta"><strong>{fileName}</strong><span>{imageSize.width} × {imageSize.height} px</span></div>}
         {photoDataUrl ? <div className="image-viewport"><img src={photoDataUrl} alt="Radiografía panorámica cargada" style={{ display: "block", maxWidth: "none", width: "100%", height: "auto" }}/></div> : <div className="image-empty"><span>▧</span><strong>Radiografía no cargada</strong><p>La imagen se conserva en esta sesión del navegador y se incorpora al informe al exportarlo.</p></div>}
         <div className="form-field">
