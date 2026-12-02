@@ -1,0 +1,20 @@
+{
+  "name": "yom-dental-android",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Cliente Android independiente de Yom Dental · Análisis Dentales",
+  "scripts": {
+    "build:web": "npm --prefix ../web ci && npm --prefix ../web run build",
+    "sync": "npm run build:web && cap sync android",
+    "open": "cap open android",
+    "build:apk:debug": "npm run sync && cd android && gradlew.bat assembleDebug",
+    "build:apk:release": "npm run sync && cd android && gradlew.bat assembleRelease"
+  },
+  "dependencies": {
+    "@capacitor/android": "7.6.10",
+    "@capacitor/core": "7.6.10"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "7.6.10"
+  }
+}
