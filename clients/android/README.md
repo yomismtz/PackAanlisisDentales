@@ -17,7 +17,7 @@ Configuración inicial de Capacitor añadida. El proyecto nativo Android aún de
 
 ```bash
 npm install
-npm run sync
+npm run build:web
 npx cap add android
 ```
 
