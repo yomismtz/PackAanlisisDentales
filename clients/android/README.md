@@ -1,23 +1,46 @@
-# Cliente Android AVIS
+# Cliente Android — Yom Dental · Análisis Dentales
 
-Android se empaquetará desde `clients/web` con Capacitor. Esta carpeta contiene decisiones y configuración nativa futura; todavía no es un proyecto APK compilable.
+Este cliente se prepara de forma aislada dentro de `clients/android`. **No modifica el cliente web ni sus archivos fuente.** El APK utilizará el build web como recurso local empaquetado; no dependerá de abrir la URL de vista previa.
 
-Requisitos para el siguiente hito:
-- Capacitor CLI y plataforma Android.
-- SQLite nativo para metadatos; archivos en sandbox privado.
-- Cámara/selector nativos.
-- Sin servidor remoto ni URL remota requerida para iniciar.
-- Pruebas en modo avión y después de reiniciar el dispositivo.
+## Estado
 
-No usar IndexedDB como única persistencia para expedientes e imágenes en Android: la documentación de Capacitor advierte que el almacenamiento web puede ser desalojado; SQLite es más adecuado para datos voluminosos y consultas.
+Configuración inicial de Capacitor añadida. El proyecto nativo Android aún debe generarse con Capacitor y compilarse con Android SDK/Gradle. No existe todavía un APK listo para instalar.
 
+## Requisitos locales
 
-## Identidad y atribución institucional
+- Node.js compatible con Vite 8.
+- Android Studio y Android SDK.
+- JDK requerido por la versión de Gradle/Android Gradle Plugin generada por Capacitor.
+- Windows: ejecutar los scripts desde esta carpeta con `npm`.
 
-La interfaz compartida de AVIS debe mostrar de forma persistente el pie de página:
+## Preparar y sincronizar
 
-**YomDental · Generado por la Dra. Yomira Salgado Martínez**
+```bash
+npm install
+npm run sync
+npx cap add android
+```
 
-Cirujano Dentista · Especialidad en Ortodoncia · Maestría en Ciencias Odontológicas · Doctorado en Educación.
+Después de generar la plataforma Android:
 
-El mismo texto debe incluirse en los informes PDF exportados desde Android, junto con el logotipo AVIS y la marca de agua de la paleta activa. Esta carpeta todavía no contiene un proyecto Android/Capacitor ni permite compilar un APK; la atribución en APK quedará disponible al crear y empaquetar el cliente nativo desde la interfaz web compartida.
+```bash
+npm run sync
+npx cap open android
+```
+
+## Compilar APK de prueba
+
+Desde una terminal Windows, una vez generado `android/`:
+
+```bash
+npm run build:apk:debug
+```
+
+El APK de depuración normalmente se genera en `android/app/build/outputs/apk/debug/app-debug.apk`.
+
+## Alcance y cautelas
+
+- La web se compila desde `../web` y se copia como recurso local; no se cambia su código.
+- Este primer empaquetado no añade aún almacenamiento SQLite, cámara nativa ni sincronización.
+- Antes de usar imágenes clínicas reales, deben probarse persistencia, permisos, exportación PDF, funcionamiento sin conexión y protección de datos en Android.
+- No distribuir una compilación de prueba como versión clínica de producción.
