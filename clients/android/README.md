@@ -4,7 +4,7 @@ Este cliente se prepara de forma aislada dentro de `clients/android`. **No modif
 
 ## Estado
 
-Configuración inicial de Capacitor añadida. El proyecto nativo Android aún debe generarse con Capacitor y compilarse con Android SDK/Gradle. No existe todavía un APK listo para instalar.
+Configuración inicial de Capacitor añadida. La compilación de APK se ejecuta mediante GitHub Actions; el artefacto se publica al terminar correctamente. La generación del proyecto Android ocurre durante el flujo de compilación.
 
 ## Requisitos locales
 
@@ -41,6 +41,7 @@ El APK de depuración normalmente se genera en `android/app/build/outputs/apk/de
 ## Alcance y cautelas
 
 - La web se compila desde `../web` y se copia como recurso local; no se cambia su código.
-- Este primer empaquetado no añade aún almacenamiento SQLite, cámara nativa ni sincronización.
+- Los controles de imagen solicitan captura con la cámara en Android; en web mantienen la selección de archivos.
+- Este empaquetado no añade almacenamiento SQLite ni sincronización.
 - Antes de usar imágenes clínicas reales, deben probarse persistencia, permisos, exportación PDF, funcionamiento sin conexión y protección de datos en Android.
 - No distribuir una compilación de prueba como versión clínica de producción.
