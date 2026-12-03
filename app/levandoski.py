@@ -19,6 +19,22 @@ POINTS = [
  ("L1_L","Incisal central inferior (lado izquierdo)"),
 ]
 POINT_LABELS=dict(POINTS)
+
+# Ayuda anatómica para orientar la colocación; confirmar con el protocolo docente utilizado.
+POINT_HELP={
+ "M_sup":"Referencia de la línea media maxilar: usa el punto medio del tabique nasal como referencia vertical. No sustituyas automáticamente esta referencia por la espina nasal anterior (ENA). Para la referencia posterior, identifica distal del segundo molar superior permanente derecho e izquierdo, según el protocolo de trazado aplicado.",
+ "M_inf":"Referencia de la línea media mandibular: coloca el punto en el centro de la sínfisis mandibular, sobre el contorno inferior, donde cruza la referencia vertical. No uses la punta del mentón más anterior.",
+ "Cd_R":"Punto más superior del contorno del cóndilo mandibular derecho.",
+ "Cd_L":"Punto más superior del contorno del cóndilo mandibular izquierdo.",
+ "Go_R":"Gonion derecho: región del ángulo mandibular donde se encuentran el borde posterior de la rama y el borde inferior del cuerpo.",
+ "Go_L":"Gonion izquierdo: región del ángulo mandibular donde se encuentran el borde posterior de la rama y el borde inferior del cuerpo.",
+ "Kr_R":"Coronion derecho: punto más superior de la apófisis coronoides; no confundir con el borde anterior de la rama.",
+ "Kr_L":"Coronion izquierdo: punto más superior de la apófisis coronoides; no confundir con el borde anterior de la rama.",
+ "U1_R":"Borde incisal del incisivo central superior derecho.",
+ "U1_L":"Borde incisal del incisivo central superior izquierdo.",
+ "L1_R":"Borde incisal del incisivo central inferior derecho.",
+ "L1_L":"Borde incisal del incisivo central inferior izquierdo.",
+}
 LINE_PAIRS=[
  ("Cd-Go derecha","Cd_R","Go_R"),("Cd-Go izquierda","Cd_L","Go_L"),
  ("Go-Kr derecha","Go_R","Kr_R"),("Go-Kr izquierda","Go_L","Kr_L"),
@@ -93,11 +109,11 @@ class LevandoskiDialog(QDialog):
   self.canvas=LevandoskiCanvas();self.canvas.setMinimumSize(600,500);self.canvas.point_clicked.connect(self.on_click)
   self.status=QComboBox();self.status.addItems(["Pendiente","En proceso","Completo"]);self.status.setCurrentText(self.existing.get("status","Pendiente"))
   self.point_select=QComboBox();self.point_select.addItem("Selecciona punto anatómico","")
-  for k,label in POINTS:self.point_select.addItem(f"{k} · {label}",k)
+  for k,label in POINTS:\n   self.point_select.addItem(f"{k} · {label}",k); self.point_select.setItemData(self.point_select.count()-1,POINT_HELP.get(k,label),Qt.ItemDataRole.ToolTipRole)
   self.place=QPushButton("Colocar / corregir punto");self.place.clicked.connect(self.activate)
   self.delete=QPushButton("Eliminar punto");self.delete.clicked.connect(self.remove)
   self.clear=QPushButton("Limpiar puntos");self.clear.clicked.connect(self.clear_points)
-  self.status_text=QLabel("Selecciona un punto, pulsa colocar y haz clic en la radiografía. Rueda para zoom; arrastra para desplazarte.");self.status_text.setWordWrap(True)
+  self.status_text=QLabel("Selecciona un punto para consultar su ayuda anatómica; pulsa colocar y haz clic en la panorámica.\nRama: Go se ubica en el ángulo (unión del borde posterior de la rama y borde inferior del cuerpo); Kr es el vértice superior de la apófisis coronoides, no el borde anterior de la rama.\nLínea media: M_sup usa la referencia del tabique nasal; M_inf, el centro de la sínfisis en el contorno inferior. Consulta la ayuda emergente de cada punto.");self.status_text.setWordWrap(True)
   if image_path:
    try:
     from .imaging import load_image
