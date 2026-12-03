@@ -349,9 +349,10 @@ class PanoramicAnalysisDialog(QDialog):
         self.repeaters = {}
 
         intro = QLabel(
-            "Completa el análisis seleccionando opciones. Usa «No evaluable» cuando la imagen "
-            "no permita valorar una estructura. Los comentarios son opcionales y solo se necesitan "
-            "cuando las opciones no describen el hallazgo."
+            "Revisa la panorámica por apartados y marca solo lo que observes. "
+            "Puedes dejar en blanco lo que no corresponda y usar «No evaluable» si no se distingue. "
+            "No es necesario escribir comentarios salvo que quieras aclarar algo. "
+            "Al final, resume los hallazgos principales en una conclusión breve."
         )
         intro.setWordWrap(True)
 
@@ -422,11 +423,11 @@ class PanoramicAnalysisDialog(QDialog):
             }
 
         self.observations = QTextEdit(self.existing.get("observations", ""))
-        self.observations.setPlaceholderText("Opcional: solo información que no esté contemplada en las selecciones.")
+        self.observations.setPlaceholderText("Opcional: agrega aquí algo importante que no aparezca en las opciones.")
         self.observations.setMinimumHeight(48)
         self.observations.setMaximumHeight(96)
         self.conclusion = QTextEdit(self.existing.get("conclusion", ""))
-        self.conclusion.setPlaceholderText("Conclusión breve del estudiante. Puede apoyarse en las opciones seleccionadas.")
+        self.conclusion.setPlaceholderText("En una o dos frases, resume lo más importante que encontraste.")
         self.conclusion.setMinimumHeight(52)
         self.conclusion.setMaximumHeight(112)
 
